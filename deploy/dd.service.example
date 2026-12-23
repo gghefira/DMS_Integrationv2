@@ -1,0 +1,17 @@
+[Unit]
+Description=Drowsiness Detection CC System
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Replace both occurrences of pi with the Linux user used on the Pi.
+User=pi
+WorkingDirectory=/home/pi/Drowsiness-Detection-CC-System-main
+EnvironmentFile=-/home/pi/Drowsiness-Detection-CC-System-main/.env
+ExecStart=/home/pi/Drowsiness-Detection-CC-System-main/.venv/bin/python /home/pi/Drowsiness-Detection-CC-System-main/main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
